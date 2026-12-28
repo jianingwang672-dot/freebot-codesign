@@ -79,6 +79,15 @@
 <section class="block" id="terrain">
 <h2>Terrain atlas</h2>
 <div class="toggle task-tabs" id="atlasTabs"></div>
+<div id="difficulty">
+<p>All three levels use the same 25 m course generator. With the same map seed, obstacles stay in place as the steps rise, rubble grows taller and hills get steeper.</p>
+<table aria-label="Terrain parameters by difficulty">
+<thead><tr><th>Level</th><th>Step rise<br>(cm)</th><th>Rubble height<br>(cm)</th><th>Hill slope<br>(°)</th></tr></thead>
+<tbody id="profiles"></tbody></table>
+<small>Profiles show the highest setting in each column. Each rubble strip and hill draws one of the three listed values.</small>
+<small id="layoutNote"></small>
+</div>
+<p id="boxGoal" hidden>VT-Box tests pushing on a 10 m course. Five spheres must move a 0.30 kg cube to within 25 cm of the target.</p>
 <div id="world" class="viewport"><span id="distance"></span></div>
 <div class="row maptools"><div id="legendMap"><span>Steps</span><span>Rubble</span><span>Hills</span><span>Robot path</span></div><button id="mapPlay">Pause replay</button><button id="follow" aria-pressed="false">Follow robot</button><button id="overview">Overview</button></div>
 <p id="mapInfo"></p>
