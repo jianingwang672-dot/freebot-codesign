@@ -66,7 +66,7 @@ output{float:right;color:var(--accent);font-family:var(--mono)}
 #terrain{width:min(94%,1160px)}
 #world{height:clamp(300px,42vw,530px);background:#f5f7fc}
 #distance{top:4%;left:2%;right:auto;background:#fffE;padding:3px 7px;border-radius:4px;color:#263650}
-.scale-label{transform:translate(-50%,0);background:none}
+.scale-label{transform:translate(-50%,0);background:none;white-space:nowrap}
 .maptools{margin:14px 0 35px}
 #legendMap{flex-wrap:wrap}
 #legendMap span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#7997ff}
