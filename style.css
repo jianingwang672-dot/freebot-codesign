@@ -97,3 +97,19 @@ button,select{font-size:13px;padding:8px}
 #movie .row,small,footer,#legendMap{font-size:12px}
 #terrain p,#terrain small{width:95%}
 }
+
+#cover canvas{width:100%;height:100%;pointer-events:none}
+.builder,.shapes{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.builder label,#match{font-size:14px;color:#49576e}
+.builder select{display:block;width:100%;margin-top:5px}
+#match{margin:16px 0}
+.shapes{margin:40px 0;gap:0}
+figure{margin:0;width:33%;text-align:center;font:clamp(11px,1.6vw,18px) var(--mono)}
+figure div{width:1em;height:1em;margin:24% auto 30%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#bddaff,#3057d4 60%,#172e72);box-shadow:-1em 0 #bdcbe0,1em 0 #bdcbe0;font-size:min(7.1vw,63px)}
+figure:first-child div{box-shadow:-.87em .5em #bdcbe0,.87em .5em #bdcbe0}
+figure:last-child div{box-shadow:-.87em .5em #bdcbe0,.87em .5em #bdcbe0,0 -1em #bdcbe0}
+.builder[hidden]{display:none}
+#match:empty{display:none}
+
+.number{position:absolute;pointer-events:none;z-index:1;transform:translate(-50%,-50%);font:600 13px/23px Arial;text-align:center;background:#132752cc;color:white;border-radius:50%;width:23px}
+.number.active{background:#be4b07;outline:2px solid white}

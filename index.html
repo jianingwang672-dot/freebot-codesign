@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2038%2034%22%20width%3D%2235%22%20fill%3D%22none%22%20stroke%3D%22%23849cff%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%229%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=35d3a8da247e">
+<link rel="stylesheet" href="style.css?v=10b162aea2f9">
 </head>
 <body>
 <main id="top">
 <section class="hero">
-<video muted playsinline loop id="cover" aria-hidden="true"></video>
+<div id="cover" aria-hidden="true"></div>
 <div class="resources">
 <a href="#footage"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7v10l7-5z"/></svg>Videos</a>
 <a class="code" href="https://github.com/jianingwang672-dot/freebot-codesign"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Site code</a>
@@ -20,11 +20,14 @@
 <div class="links"><a href="#inside">FreeBOT mechanics</a><a href="#console">Interactive evolution</a></div>
 <i>Robot morphology and control in MuJoCo</i>
 </div>
-<nav><a href="#motivation">Motivation</a><a href="#framework">Framework</a><a href="#console">Evolution</a><a href="#footage">Rollouts</a><a href="#inside">Mechanics</a><a href="#terrain">Terrain</a></nav>
+<nav><a href="#motivation">Motivation</a><a href="#framework">Framework</a><a href="#console">Evolution</a><a href="#terrain">Terrain</a><a href="#footage">Rollouts</a><a href="#inside">Mechanics</a></nav>
 <button id="motion" aria-label="Pause background video">Ⅱ</button>
 </section>
 <section class="block" id="motivation">
-<h2>Motivation</h2>
+<h2>Why body shape matters</h2>
+<p>Imagine a robot approaching a step. A wide stance spreads the ground contacts sideways and helps resist tipping. A long chain can reach across a gap, but its magnetic joints must carry the load of the unsupported end. <strong>Which spheres connect determines how forces travel through the body.</strong></p>
+<div class="shapes"><figure><div></div>Wide stance</figure><figure><div></div>Long chain</figure><figure><div></div>Branched body</figure></div>
+<p>Adding a sphere can create another point of contact for pushing a box. It also adds mass that the robot has to lift on a climb. Even with the same number of spheres and the same connections, a change in angle can alter ground clearance.</p>
 <svg class="comparison" viewBox="0 0 760 255" role="img" aria-label="Two three-sphere designs with attachment angles of 15 and 45 degrees">
 <defs>
 <radialGradient id="shell" cx=".32" cy=".18" r=".83"><stop stop-color="white"/><stop offset=".48" stop-color="#dce4ef"/><stop offset=".85" stop-color="#76859d"/><stop offset="1" stop-color="#afbed8"/></radialGradient>
@@ -38,7 +41,7 @@
 <text x="376" y="91" fill="#454b56">Tilt</text>
 <text x="161" y="232" fill="#225bd4">β = 15°</text><text x="593" y="232" fill="#c65515">β = 45°</text>
 </svg>
-<p>How much can a robot change without adding a single part? In these two FreeBOT designs, the same three spheres form a chain. Changing one attachment angle from <strong class="blue">15°</strong> to <strong class="orange">45°</strong> lifts the rear sphere and changes how the body meets an obstacle.</p>
+<p>In these two FreeBOT designs, the same three spheres form a chain. Changing one attachment angle from <strong class="blue">15°</strong> to <strong class="orange">45°</strong> lifts the rear sphere and changes how the body meets an obstacle.</p>
 <p>A controller trained for one shape may struggle with another. We search for <strong>a body and a controller together</strong>, using what happens during motion to guide the next change in shape.</p>
 </section>
 <section class="block" id="framework">
@@ -49,15 +52,31 @@
 <p>The language model uses these observations to propose an edit, such as moving a support or changing which spheres connect. The revised body goes through the same checks and training loop.</p>
 </section>
 <section class="block" id="console">
-<h2>How a body evolves</h2>
+<h2>Build a robot and watch it evolve</h2>
+<div class="builder">
+<label>Spheres <select id="count"></select></label>
+<label>Design <select id="seed"></select></label>
+<label>Connection <select id="joint"></select></label>
+<label>Parent sphere <select id="parent"></select></label>
+<label>Angle β <select id="beta"></select></label>
+<label>Azimuth <select id="az"></select></label>
+</div><div id="match" aria-live="polite"></div>
 <div class="row"><button id="run">▶　Play evolution</button>
-<div class="controls"><select id="story" aria-label="Evolution example"><option value="206">Three-sphere lineage</option><option value="102">Seven search stages</option><option value="archive">Training archive　 /　 450 bodies</option></select><select hidden id="library" aria-label="Lineage endpoint"></select></div></div>
+<div class="controls"><select id="story" aria-label="Evolution example"><option value="build">Custom design</option><option value="206">Three-sphere lineage</option><option value="102">Seven search stages</option><option value="archive">Training archive　 /　 450 bodies</option></select><select hidden id="library" aria-label="Lineage endpoint"></select></div></div>
 <div id="hero3d" class="viewport"><div class="topline"><span id="identity"></span><button id="reset" title="Reset camera" aria-label="Reset camera">↺</button></div>
 <div class="bottomline"><span>Drag to orbit　·　Select a sphere to open it</span><button id="bones">Skeleton</button></div></div>
 <div id="track"><div id="ticks"></div><input aria-label="Scrub through body designs" id="stick" type="range" min="0" step="0.001"></div>
 <div class="row note"><span id="scope"></span><span id="position"></span></div>
 <div class="row editrow"><div><h3 id="edit"></h3><p id="explain"></p></div>
 <div class="controls"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<section class="block" id="terrain">
+<h2>Terrain atlas</h2>
+<div class="toggle task-tabs" id="atlasTabs"></div>
+<div id="world" class="viewport"><span id="distance"></span></div>
+<div class="row maptools"><div id="legendMap"><span>Steps</span><span>Rubble</span><span>Hills</span><span>Robot path</span></div><button id="mapPlay">Pause replay</button><button id="overview">Reset view</button></div>
+<p id="mapInfo"></p>
+<small>Actual MuJoCo height field · Vertical scale ×4 for visibility. Drag to orbit, scroll to zoom. The robot replays the recorded motion in a loop. Modules are enlarged for visibility.</small>
 </section>
 <section class="block" id="footage">
 <h2>MuJoCo rollouts</h2>
@@ -82,20 +101,12 @@
 <p>The angle θ measures how far the magnet axis points away from the line joining the two centers. The attachment angle β sets where the child sits on the parent shell.</p>
 <label>Surface gap <output id="mm"></output><input type="range" id="gap" max="15" step=".1" value="0"></label>
 <label>Magnetic misalignment θ <output id="deg"></output><input type="range" id="tilt" max="90" value="15"></label>
-<div class="metrics" id="forces"></div>
-<small>FreeBOT-Full magnetic model · Predicted forces. At contact, the friction limit is 0.6 × normal pull. A gap removes contact friction.</small>
+<button id="touch">Bring into contact</button><div class="metrics" id="forces"></div>
+<small>FreeBOT-Full magnetic model · Predicted forces. At contact, the friction limit is 0.6 × normal pull. Separated shells have zero contact friction even when magnetic pull remains.</small>
 </div></div>
 <div><div id="lab" class="viewport"></div><div class="row"><small id="legend"></small><button id="explode">Reassemble</button></div></div>
 </div></section>
-<section class="block" id="terrain">
-<h2>Terrain atlas</h2>
-<div class="toggle task-tabs" id="atlasTabs"></div>
-<div id="world" class="viewport"><span id="distance"></span></div>
-<div class="row maptools"><div id="legendMap"><span>Steps</span><span>Rubble</span><span>Hills</span><span>Robot path</span></div><button id="overview">Reset view</button></div>
-<p id="mapInfo"></p>
-<small>Actual MuJoCo height field · Vertical scale ×4 for visibility. Drag to orbit, scroll to zoom. The marker follows the recording above.</small>
-</section>
 <footer class="row"><b>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</b><a href="#top">Back to top ↑</a></footer>
 </main>
-<script src="data.js?v=81a8e4921848"></script><script src="models.js"></script><script src="bundle.js?v=4eb9396e0807"></script>
+<script src="data.js?v=81a8e4921848"></script><script src="models.js"></script><script src="bundle.js?v=27ece65bbdf0"></script>
 </body></html>
