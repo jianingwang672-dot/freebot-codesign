@@ -4,35 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=f622476f7680">
 </head>
 <body>
 <header><a href="#top" class="brand"><svg viewBox="0 0 38 34" width="35" fill="none" stroke="currentColor" stroke-width="4"><circle cx="19" cy="9" r="7"/><circle cx="10" cy="24" r="7"/><circle cx="28" cy="24" r="7"/></svg>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</a>
-<nav><a href="#top">Evolution</a><a href="#footage">Rollouts</a><a href="#inside">Mechanics</a><a href="#terrain">Terrain</a><a href="#results">Results ↗</a></nav></header>
+<nav><a href="#top">Evolution</a><a href="#footage">Rollouts</a><a href="#inside">Mechanics</a><a href="#terrain">Terrain</a></nav></header>
 <main id="top">
 <section class="hero">
 <div class="lead">
 <div class="tag"><i></i> FREEBOT　 /　 MORPHOLOGY SEARCH</div>
 <h1>Which shape <br>goes <em>farther?</em></h1>
 <p>A language model uses feedback from failed climbs to redesign a magnetic robot. Reinforcement learning trains each new body to move.</p>
-<div class="actions"><button class="mint" id="run">▶　Play evolution</button><a href="#results">See the evidence ↘</a></div>
+<div class="actions"><button class="accent" id="run">▶　Play evolution</button><a href="#footage">Watch the trials ↘</a></div>
 </div>
 <div id="hero3d" class="viewport"><div class="topline"><span id="identity"></span><button id="reset" title="Reset camera" aria-label="Reset camera">↺</button></div>
 <div class="bottomline"><span>Drag to orbit　·　Select a sphere to open it</span><button id="bones">Skeleton</button></div></div>
 </section>
 <section id="console">
 <div class="row"><div class="tag">01　/　EVOLUTION</div>
-<div class="controls"><select id="story" aria-label="Evolution example"><option value="206">Three-sphere lineage　 /　 Map 206</option><option value="102">Seven search stages　 /　 Map 102</option><option value="archive">Training archive　 /　 450 bodies</option></select><select hidden id="library" aria-label="Lineage endpoint"></select></div></div>
+<div class="controls"><select id="story" aria-label="Evolution example"><option value="206">Three-sphere lineage</option><option value="102">Seven search stages</option><option value="archive">Training archive　 /　 450 bodies</option></select><select hidden id="library" aria-label="Lineage endpoint"></select></div></div>
 <div id="track"><div id="ticks"></div><input aria-label="Scrub through body designs" id="stick" type="range" min="0" step="0.001"></div>
 <div class="row note"><span id="scope"></span><span id="position"></span></div>
+<div class="row editrow"><div><h3 id="edit"></h3><p id="explain"></p></div>
+<div class="controls"><button id="prev">Previous</button><button id="next">Next</button></div></div>
 </section>
 <section class="block" id="footage">
-<div class="tag">02　/　RECORDED EXPERIMENT</div>
+<div class="tag">02　/　MUJOCO ROLLOUTS</div>
+<h2>Four tasks. Two minutes each.</h2>
+<div class="toggle task-tabs" id="tasks"></div>
 <div class="split">
-<div><h2 id="edit"></h2><p id="explain"></p><div class="metrics" id="metrics"></div>
-<small id="source"></small>
-<div class="actions"><button id="prev">← Previous</button><button id="next">Next design →</button></div>
-</div>
+<div><h3 id="taskName"></h3><p id="taskText"></p><div id="trial" class="tag"></div>
+<small>Each clip replays the top retrained policy by mean performance on 20 maps. We use distance for locomotion and forward return for pushing, then select the best full-length trial. Successful pushes end early and are excluded from the video selection.</small></div>
 <div id="movie"><video muted playsinline controls id="video" preload="metadata" aria-label="MuJoCo rollout"></video>
 <div class="row"><small id="rate"></small><label><input type="checkbox" id="continuous" checked> Play next</label><label>Speed <select id="speed" aria-label="Playback speed"></select></label></div></div>
 </div></section>
@@ -43,43 +45,28 @@
 <div id="singleText">
 <p>Two wheels push against the inner shell. The shell rolls beneath the cart, while gravity pulls the off-center cart back down.</p>
 <label>Exploded view <output id="percent"></output><input type="range" id="open" value="100" aria-label="Explode module"></label>
-<label>Cart tilt <output id="angleOut"></output><input type="range" id="angle" min="-60" max="60" value="25"></label>
+<label>Cart offset from vertical φ <output id="angleOut"></output><input type="range" id="angle" min="-60" max="60" value="25"></label>
 <div class="metrics" id="torque"></div>
-<small>Cart and magnet 201.9 g · Shell 106 g · Center offset 40 mm. The restoring torque is m g r sin θ in magnitude. Internal hardware is illustrative.</small></div>
+<small>Cart and magnet 201.9 g · Shell 106 g · Center offset 40 mm. Gravity produces a restoring torque of magnitude m g r |sin φ|. An isolated module has no inter-sphere attraction. Internal hardware is illustrative.</small></div>
 <div id="pairText" hidden>
-<p>The magnet pulls both shells together. Increase the gap or tilt the magnet to see how quickly the normal attraction changes.</p>
+<p>The angle θ measures how far the magnet axis points away from the line joining the two centers. The attachment angle β sets where the child sits on the parent shell.</p>
 <label>Surface gap <output id="mm"></output><input type="range" id="gap" max="15" step=".1" value="0"></label>
-<label>Magnet tilt <output id="deg"></output><input type="range" id="tilt" max="90" value="15"></label>
+<label>Magnetic misalignment θ <output id="deg"></output><input type="range" id="tilt" max="90" value="15"></label>
 <div class="metrics" id="forces"></div>
 <small>FreeBOT-Full magnetic model · Predicted forces. At contact, the friction limit is 0.6 × normal pull. A gap removes contact friction.</small>
 </div></div>
 <div><div id="lab" class="viewport"></div><div class="row"><small id="legend"></small><button id="explode">Reassemble</button></div></div>
 </div></section>
 <section class="block" id="terrain">
-<div class="tag">04　/　LIVE RIGID-BODY DEMO</div>
-<div class="split">
-<div><h2>Test the terrain.</h2><div class="toggle" id="tasks"><button>Flat</button><button>Steps</button><button>Push</button></div>
-<p id="taskText"></p>
-<label id="riseLabel">Step height <select id="rise"><option value=".03">Easy · 3 cm</option><option value=".04">Medium · 4 cm</option><option value=".045" selected>Hard · 4.5 cm</option></select></label>
-<label>Drive torque <output id="power"></output><input type="range" id="drive" min="-100" max="100" value="75"></label>
-<div class="actions"><button id="pause" class="mint">Pause</button><button id="restart">Reset trial ↺</button></div>
-</div>
-<div><div id="world" class="viewport"><span id="distance"></span></div>
-<small>Live browser physics · A single driven sphere on a short course. Simplified torque and contact model, independent of the trained policies.</small></div>
-</div></section>
-<section class="block" id="results">
-<div class="tag">05　/　BLIND EVALUATION　 ·　 VT-HARD</div>
-<div class="split"><div><h2>Do the designs hold up?</h2>
-<p>The search combines geometry checks with feedback from training runs. The language model proposes changes to module placement and connections. The simulator checks the new bodies and trains their controllers.</p>
-<p>Each method selected ten bodies. We trained each body again with five fresh controller seeds, then evaluated every policy on 20 unseen maps for 120 seconds per map.</p>
-<p>With the same denoised PPO controller, our method traveled <b>42.4% farther on average</b> than DERL. All 50 policies trained on our designs averaged at least 5 m.</p></div>
-<div class="chart"><div class="row"><b>Mean distance</b><small>50 policies per method</small></div>
-<div class="row"><span>Our method</span><b>9.40 ± 1.74 m</b></div><div class="bar"><div style="width:94%"></div></div>
-<div class="row"><span>DERL + Denoised PPO</span><b>6.60 ± 4.25 m</b></div><div class="bar"><div style="width:66%"></div></div>
-<div class="row"><span>Policies below 5 m</span><b>0 / 50 vs 20 / 50</b></div>
-<small>Mean ± standard deviation across retrained policies. These aggregate results use a separate protocol from the example videos.</small></div></div>
+<div class="tag">04　/　TERRAIN ATLAS</div>
+<h2>The full course.</h2>
+<div class="toggle task-tabs" id="atlasTabs"></div>
+<div id="world" class="viewport"><span id="distance"></span></div>
+<div class="row maptools"><div id="legendMap"><span>Steps</span><span>Rubble</span><span>Hills</span><span>Robot path</span></div><button id="overview">Reset view</button></div>
+<p id="mapInfo"></p>
+<small>Actual MuJoCo height field · Vertical scale ×4 for visibility. Drag to orbit, scroll to zoom. The marker follows the recording above.</small>
 </section>
 <footer class="row"><b>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</b><a href="#top">Back to top ↑</a></footer>
 </main>
-<script src="data.js"></script><script src="models.js"></script><script src="bundle.js?v=3d52dfd63b39"></script>
+<script src="data.js?v=81a8e4921848"></script><script src="models.js"></script><script src="bundle.js?v=d5ef443d24bd"></script>
 </body></html>
