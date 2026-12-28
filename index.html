@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2038%2034%22%20width%3D%2235%22%20fill%3D%22none%22%20stroke%3D%22%23849cff%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%229%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=d796d3d0d263">
+<link rel="stylesheet" href="style.css?v=3bd6ca24a18a">
 </head>
 <body>
 <main id="top">
@@ -68,7 +68,11 @@
 <label>Azimuth <select id="az"></select></label>
 </div><div id="match" aria-live="polite"></div>
 <div class="row"><button id="run">▶　Play evolution</button>
-<button id="branch" hidden>Next path →</button></div>
+<div class="controls"><button id="another">Next morphology</button><button id="branch" hidden>Next path →</button></div></div>
+<div id="decision">
+<div class="flow"><div><span id="origin"></span><strong id="beforeFit"></strong></div><div><span id="strategy"></span><strong id="operation"></strong></div><div><span id="targetId"></span><strong id="afterFit"></strong></div></div>
+<div id="metric"></div><details id="why"><summary>LLM proposal rationale</summary><p id="reason"></p></details>
+</div>
 <div id="hero3d" class="viewport"><div class="topline"><span id="identity"></span><button id="reset" title="Reset camera" aria-label="Reset camera">↺</button></div>
 <div class="bottomline"><span>Drag to orbit　·　Select a sphere to open it</span><button id="bones">Skeleton</button></div></div>
 <div id="track"><div id="ticks"></div><input aria-label="Scrub through morphologies" id="stick" type="range" min="0" step="0.001"></div>
@@ -105,5 +109,5 @@
 
 <footer class="row"><b>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</b><a href="#top">Back to top ↑</a></footer>
 </main>
-<script src="data.js?v=81a8e4921848"></script><script src="bundle.js?v=a3b79a4193f4"></script>
+<script src="data.js?v=708558171513"></script><script src="bundle.js?v=4a47f52e165e"></script>
 </body></html>

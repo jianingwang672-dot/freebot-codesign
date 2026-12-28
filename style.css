@@ -122,3 +122,17 @@ button,select{font-size:13px;padding:8px}
 
 .number{position:absolute;pointer-events:none;z-index:1;transform:translate(-50%,-50%);font:600 13px/23px Arial;text-align:center;background:#132752cc;color:white;border-radius:50%;width:23px}
 .number.active{background:#be4b07;outline:2px solid white}
+#decision{--tone:var(--accent);margin:20px 0 0;font-size:14px;line-height:1.5;color:var(--muted);min-height:104px}
+#decision[data-role=explore]{--tone:#00786f}
+#decision:is([data-role=fallback],[data-role=verify],[data-role=static]){--tone:#795522}
+.flow{display:grid;grid-template-columns:1fr 1.3fr 1fr;position:relative;text-align:center;background:#f5f7fa;padding:9px 0 12px;color:#485468}
+.flow:after{content:'';position:absolute;bottom:0;width:var(--phase);height:3px;background:var(--tone)}
+.flow strong{display:block;font:600 18px/1.4 var(--mono);color:#24334a}
+.flow>div:nth-child(2){position:relative;color:var(--tone);font-weight:600}
+#operation{color:inherit;font-family:inherit}
+.flow>div:nth-child(2):before,.flow>div:nth-child(2):after{content:'→';position:absolute;top:20%;font-size:18px;color:#8491a5}
+.flow>div:nth-child(2):before{left:0}.flow>div:nth-child(2):after{right:0}
+#metric{float:right;font-size:13px;margin-top:6px}
+#why summary{color:var(--tone);cursor:pointer;padding-top:6px;width:fit-content}
+#why p{clear:both;margin:8px 0;text-align:left;font-size:15px;color:#344154}
+@media(max-width:560px){#decision{font-size:12px;min-height:110px}.flow strong{font-size:15px}#metric{font-size:11px;max-width:48%;text-align:right}.flow>div:nth-child(2):before{left:-5px}.flow>div:nth-child(2):after{right:-5px}}
