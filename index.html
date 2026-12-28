@@ -5,33 +5,62 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2038%2034%22%20width%3D%2235%22%20fill%3D%22none%22%20stroke%3D%22%23849cff%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%229%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=f622476f7680">
+<link rel="stylesheet" href="style.css?v=35d3a8da247e">
 </head>
 <body>
-<header><a href="#top" class="brand"><svg viewBox="0 0 38 34" width="35" fill="none" stroke="currentColor" stroke-width="4"><circle cx="19" cy="9" r="7"/><circle cx="10" cy="24" r="7"/><circle cx="28" cy="24" r="7"/></svg>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</a>
-<nav><a href="#top">Evolution</a><a href="#footage">Rollouts</a><a href="#inside">Mechanics</a><a href="#terrain">Terrain</a></nav></header>
 <main id="top">
 <section class="hero">
-<div class="lead">
-<div class="tag"><i></i> FREEBOT　 /　 MORPHOLOGY SEARCH</div>
-<h1>Which shape <br>goes <em>farther?</em></h1>
-<p>A language model uses feedback from failed climbs to redesign a magnetic robot. Reinforcement learning trains each new body to move.</p>
-<div class="actions"><button class="accent" id="run">▶　Play evolution</button><a href="#footage">Watch the trials ↘</a></div>
+<video muted playsinline loop id="cover" aria-hidden="true"></video>
+<div class="resources">
+<a href="#footage"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7v10l7-5z"/></svg>Videos</a>
+<a class="code" href="https://github.com/jianingwang672-dot/freebot-codesign"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Site code</a>
 </div>
+<div class="lead">
+<h1>Diagnostic LLM Co-Design <span>for Freeform Magnetic Modular Robots</span></h1>
+<div class="links"><a href="#inside">FreeBOT mechanics</a><a href="#console">Interactive evolution</a></div>
+<i>Robot morphology and control in MuJoCo</i>
+</div>
+<nav><a href="#motivation">Motivation</a><a href="#framework">Framework</a><a href="#console">Evolution</a><a href="#footage">Rollouts</a><a href="#inside">Mechanics</a><a href="#terrain">Terrain</a></nav>
+<button id="motion" aria-label="Pause background video">Ⅱ</button>
+</section>
+<section class="block" id="motivation">
+<h2>Motivation</h2>
+<svg class="comparison" viewBox="0 0 760 255" role="img" aria-label="Two three-sphere designs with attachment angles of 15 and 45 degrees">
+<defs>
+<radialGradient id="shell" cx=".32" cy=".18" r=".83"><stop stop-color="white"/><stop offset=".48" stop-color="#dce4ef"/><stop offset=".85" stop-color="#76859d"/><stop offset="1" stop-color="#afbed8"/></radialGradient>
+<radialGradient id="root" cx=".34" cy=".18" r=".84"><stop stop-color="#c3daff"/><stop offset=".55" stop-color="#477bf1"/><stop offset=".9" stop-color="#253e9c"/><stop offset="1" stop-color="#7495ff"/></radialGradient>
+<g id="ball"><circle r="44" stroke="#8597b4" stroke-width=".6"/><path d="M-44 0 Q0 17 44 0" stroke="#26375c" stroke-width="2" fill="none"/><ellipse cx="-12" cy="-28" rx="8" ry="5" fill="white" opacity=".72"/></g>
+<g id="base"><path d="M-150 45H146" stroke="#99a3b2"/><use href="#ball" fill="url(#shell)"/><use href="#ball" x="88" fill="url(#root)"/></g>
+</defs>
+<g transform="translate(161 148)"><use href="#base"/><use href="#ball" transform="rotate(15) translate(-88 0)" fill="url(#shell)"/></g>
+<g transform="translate(593 148)"><use href="#base"/><use href="#ball" transform="rotate(45) translate(-88 0)" fill="url(#shell)"/></g>
+<path d="M322 116h108m-13-12 13 12-13 12" fill="none" stroke="#434955" stroke-width="3"/>
+<text x="376" y="91" fill="#454b56">Tilt</text>
+<text x="161" y="232" fill="#225bd4">β = 15°</text><text x="593" y="232" fill="#c65515">β = 45°</text>
+</svg>
+<p>How much can a robot change without adding a single part? In these two FreeBOT designs, the same three spheres form a chain. Changing one attachment angle from <strong class="blue">15°</strong> to <strong class="orange">45°</strong> lifts the rear sphere and changes how the body meets an obstacle.</p>
+<p>A controller trained for one shape may struggle with another. We search for <strong>a body and a controller together</strong>, using what happens during motion to guide the next change in shape.</p>
+</section>
+<section class="block" id="framework">
+<h2>Framework</h2>
+<div class="loop"><b>Propose a body</b><span>→</span><b>Train a policy</b><span>→</span><b>Run a trial</b></div>
+<div class="feedback">←　LLM diagnosis and design edits</div>
+<p>We screen candidate bodies for collisions and unstable magnetic connections. For each accepted body, reinforcement learning trains a controller. A MuJoCo trial then shows <strong>where the robot struggles</strong> and what forces act on its modules.</p>
+<p>The language model uses these observations to propose an edit, such as moving a support or changing which spheres connect. The revised body goes through the same checks and training loop.</p>
+</section>
+<section class="block" id="console">
+<h2>How a body evolves</h2>
+<div class="row"><button id="run">▶　Play evolution</button>
+<div class="controls"><select id="story" aria-label="Evolution example"><option value="206">Three-sphere lineage</option><option value="102">Seven search stages</option><option value="archive">Training archive　 /　 450 bodies</option></select><select hidden id="library" aria-label="Lineage endpoint"></select></div></div>
 <div id="hero3d" class="viewport"><div class="topline"><span id="identity"></span><button id="reset" title="Reset camera" aria-label="Reset camera">↺</button></div>
 <div class="bottomline"><span>Drag to orbit　·　Select a sphere to open it</span><button id="bones">Skeleton</button></div></div>
-</section>
-<section id="console">
-<div class="row"><div class="tag">01　/　EVOLUTION</div>
-<div class="controls"><select id="story" aria-label="Evolution example"><option value="206">Three-sphere lineage</option><option value="102">Seven search stages</option><option value="archive">Training archive　 /　 450 bodies</option></select><select hidden id="library" aria-label="Lineage endpoint"></select></div></div>
 <div id="track"><div id="ticks"></div><input aria-label="Scrub through body designs" id="stick" type="range" min="0" step="0.001"></div>
 <div class="row note"><span id="scope"></span><span id="position"></span></div>
 <div class="row editrow"><div><h3 id="edit"></h3><p id="explain"></p></div>
 <div class="controls"><button id="prev">Previous</button><button id="next">Next</button></div></div>
 </section>
 <section class="block" id="footage">
-<div class="tag">02　/　MUJOCO ROLLOUTS</div>
-<h2>Four tasks. Two minutes each.</h2>
+<h2>MuJoCo rollouts</h2>
 <div class="toggle task-tabs" id="tasks"></div>
 <div class="split">
 <div><h3 id="taskName"></h3><p id="taskText"></p><div id="trial" class="tag"></div>
@@ -40,9 +69,9 @@
 <div class="row"><small id="rate"></small><label><input type="checkbox" id="continuous" checked> Play next</label><label>Speed <select id="speed" aria-label="Playback speed"></select></label></div></div>
 </div></section>
 <section class="block" id="inside">
-<div class="row"><div class="tag">03　/　FREEBOT MECHANICS</div><div class="toggle"><button id="single">Inside a sphere</button><button id="pair">Magnetic bond</button></div></div>
+<h2>FreeBOT mechanics</h2><div><div class="toggle"><button id="single">Inside a sphere</button><button id="pair">Magnetic bond</button></div></div>
 <div class="split reverse">
-<div><h2 id="mtitle"></h2>
+<div><h3 id="mtitle"></h3>
 <div id="singleText">
 <p>Two wheels push against the inner shell. The shell rolls beneath the cart, while gravity pulls the off-center cart back down.</p>
 <label>Exploded view <output id="percent"></output><input type="range" id="open" value="100" aria-label="Explode module"></label>
@@ -59,8 +88,7 @@
 <div><div id="lab" class="viewport"></div><div class="row"><small id="legend"></small><button id="explode">Reassemble</button></div></div>
 </div></section>
 <section class="block" id="terrain">
-<div class="tag">04　/　TERRAIN ATLAS</div>
-<h2>The full course.</h2>
+<h2>Terrain atlas</h2>
 <div class="toggle task-tabs" id="atlasTabs"></div>
 <div id="world" class="viewport"><span id="distance"></span></div>
 <div class="row maptools"><div id="legendMap"><span>Steps</span><span>Rubble</span><span>Hills</span><span>Robot path</span></div><button id="overview">Reset view</button></div>
@@ -69,5 +97,5 @@
 </section>
 <footer class="row"><b>Diagnostic LLM Co-Design for Freeform Magnetic Modular Robots</b><a href="#top">Back to top ↑</a></footer>
 </main>
-<script src="data.js?v=81a8e4921848"></script><script src="models.js"></script><script src="bundle.js?v=d5ef443d24bd"></script>
+<script src="data.js?v=81a8e4921848"></script><script src="models.js"></script><script src="bundle.js?v=4eb9396e0807"></script>
 </body></html>
